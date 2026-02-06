@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fermat Primality Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        input, button {
+            padding: 6px;
+            margin: 6px 0;
+        }
+        pre {
+            background: #f4f4f4;
+            padding: 12px;
+            white-space: pre-wrap;
+            border-left: 4px solid #333;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Fermat Primality Test</h2>
+
+<label>Enter number (n):</label><br>
+<input type="number" id="number"><br><br>
+
+<label>Enter base (a):</label><br>
+<input type="number" id="base"><br><br>
+
+<button onclick="runFermat()">Test Primality</button>
+
+<pre id="output"></pre>
+
+<script>
+// Modular exponentiation: computes (a^b) % n efficiently
+function modPow(a, b, n) {
+    let result = 1;
+    a = a % n;
+
+    while (b > 0) {
+        if (b % 2 === 1) {
+            result = (result * a) % n;
+        }
+        b = Math.floor(b / 2);
+        a = (a * a) % n;
+    }
+    return result;
+}
+
+function runFermat() {
+    let n = parseInt(document.getElementById("number").value);
+    let a = parseInt(document.getElementById("base").value);
+    let output = [];
+
+    output.push("Fermat Primality Test");
+    output.push("====================");
+
+    // Basic checks
+    if (n <= 1) {
+        output.push("n ≤ 1 → Composite");
+        document.getElementById("output").textContent = output.join("\n");
+        return;
+    }
+
+    if (n === 2) {
+        output.push("n = 2 → Prime");
+        document.getElementById("output").textContent = output.join("\n");
+        return;
+    }
+
+    // Fermat test
+    output.push(`Using base a = ${a}`);
+    let value = modPow(a, n - 1, n);
+
+    output.push(`Compute a^(n−1) mod n = ${value}`);
+
+    if (value === 1) {
+        output.push("\nResult:");
+        output.push(`${n} is Probably Prime (by Fermat Test)`);
+    } else {
+        output.push("\nResult:");
+        output.push(`${n} is Composite`);
+    }
+
+    document.getElementById("output").textContent = output.join("\n");
+}
+</script>
+
+</body>
+</html>
